@@ -1,7 +1,7 @@
 import React, { useState, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
 import { loginUser } from '../../services/authService'; // חיבור לקובץ ה-Service שפונה לשרת שלך
+import { useNavigate, Link } from 'react-router-dom';
 
 const Login = () => {
     const [username, setUsername] = useState('');
@@ -15,14 +15,12 @@ const Login = () => {
         setErrorMessage('');
 
         try {
-            // === החיבור לשרת ולמסד הנתונים שלך ===
-            // כאן אנחנו קוראים לפונקציה מתוך ה-authService. 
-            // היא שולחת בקשת POST ל-userController.js בשרת שלך, שמבצע שאילתה מול טבלת ה-users וה-passwords ב-MySQL.
+            
             const data = await loginUser(username, password);
 
             // אם השרת החזיר תשובה חיובית (סטטוס 200), אנחנו מעדכנים את ה-Context וה-Local Storage
-            login(data.user); 
-            
+            login(data.user);
+
             // דרישת הפרויקט: ניתוב ל-URL פנימי אינפורמטיבי הכולל את שם המשתמש
             navigate(`/users/${data.user.username}/info`);
         } catch (error) {
@@ -35,31 +33,34 @@ const Login = () => {
         <div style={{ maxWidth: '400px', margin: '50px auto', padding: '20px', border: '1px solid #ccc', borderRadius: '8px' }}>
             <h2>דף כניסה</h2>
             {errorMessage && <p style={{ color: 'red' }}>{errorMessage}</p>}
-            
+
             {/* דרישת הפרויקט: טופס עם שדות username, password וכפתור login */}
             <form onSubmit={handleLogin}>
                 <div>
                     <label>שם משתמש:</label>
-                    <input 
-                        type="text" 
-                        value={username} 
-                        onChange={(e) => setUsername(e.target.value)} 
-                        required 
+                    <input
+                        type="text"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                        required
                     />
                 </div>
                 <br />
                 <div>
                     <label>סיסמה:</label>
-                    <input 
-                        type="password" 
-                        value={password} 
-                        onChange={(e) => setPassword(e.target.value)} 
-                        required 
+                    <input
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        required
                     />
                 </div>
                 <br />
                 <button type="submit">Login</button>
             </form>
+            <p style={{ marginTop: '15px', fontSize: '0.9em' }}>
+                משתמשת חדשה? <Link to="/signup">לחצי כאן להרשמה מהירה</Link>
+            </p>
         </div>
     );
 };

@@ -1,6 +1,5 @@
 import React, { createContext, useState, useEffect } from 'react';
 
-// יצירת ה-Context של האבטחה והמשתמש
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {

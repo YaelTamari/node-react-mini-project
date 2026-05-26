@@ -12,7 +12,7 @@ const commentController = {
 
     createComment: async (req, res) => {
         try {
-            const { post_id, user_id, name, email, body } = req.body;
+            const { post_id, user_id, body } = req.body;
             if (!post_id || !user_id || !body){
                 return res.status(400).json({ message: 'All fields are required' });
             }

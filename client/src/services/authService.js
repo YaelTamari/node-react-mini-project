@@ -1,4 +1,3 @@
-// הכתובת של שרת ה-NodeJS המקומי שלך (לפי קובץ server.js)
 const API_URL = 'http://localhost:3000/users'; 
 
 /**
@@ -9,20 +8,17 @@ const API_URL = 'http://localhost:3000/users';
  */
 export const loginUser = async (username, password) => {
     try {
-        // שליחת בקשת POST ישירות לכתובת: http://localhost:3000/users/login
         const response = await fetch(`${API_URL}/login`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Accept': 'application/json' // אומר לשרת שאנחנו מצפים לקבל מידע כ-JSON
+                'Accept': 'application/json' 
             },
-            body: JSON.stringify({ username, password }), // הפיכת הפרטים לטקסט בפורמט JSON
+            body: JSON.stringify({ username, password }), 
         });
 
-        // קריאת התשובה מהשרת
         const data = await response.json();
 
-        // אם השרת החזיר קוד שגיאה (למשל 400 או 401 כשהפרטים לא תואמים ב-MySQL)
         if (!response.ok) {
             throw new Error(data.message || 'שגיאה בהתחברות למערכת');
         }
